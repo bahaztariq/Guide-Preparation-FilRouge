@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soutenance — Questions & Réponses</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #151820;
+    --surface2: #1c2030;
+    --border: #252a3a;
+    --accent-uml: #4ade80;
+    --accent-sql: #38bdf8;
+    --accent-js: #fbbf24;
+    --accent-poo: #f472b6;
+    --accent-html: #fb923c;
+    --accent-git: #a78bfa;
+    --accent-docker: #22d3ee;
+    --accent-agile: #86efac;
+    --text: #e8eaf0;
+    --text-dim: #6b7280;
+    --text-mid: #9ca3af;
+    --reveal-bg: #0d1117;
+    --tag-easy: #15803d;
+    --tag-easy-text: #bbf7d0;
+    --tag-medium: #92400e;
+    --tag-medium-text: #fde68a;
+    --tag-hard: #991b1b;
+    --tag-hard-text: #fecaca;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    padding: 3rem 2rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .site-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .site-header h1 span { color: var(--accent-uml); }
+  .site-header p {
+    margin-top: 0.7rem;
+    color: var(--text-mid);
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  /* ── FILTERS ── */
+  .filters {
+    max-width: 1100px;
+    margin: 0 auto 2.5rem;
+    padding: 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .filter-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: #3b4260; color: var(--text); }
+  .filter-btn.active { color: var(--bg); border-color: transparent; }
+  .filter-btn[data-cat="all"].active { background: var(--text); }
+  .filter-btn[data-cat="UML"].active { background: var(--accent-uml); }
+  .filter-btn[data-cat="SQL"].active { background: var(--accent-sql); }
+  .filter-btn[data-cat="JS"].active { background: var(--accent-js); }
+  .filter-btn[data-cat="POO"].active { background: var(--accent-poo); }
+  .filter-btn[data-cat="HTML"].active { background: var(--accent-html); }
+  .filter-btn[data-cat="Git"].active { background: var(--accent-git); }
+  .filter-btn[data-cat="Docker"].active { background: var(--accent-docker); }
+  .filter-btn[data-cat="Agile"].active { background: var(--accent-agile); }
+
+  /* ── GRID ── */
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.2rem;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  }
+  .card.hidden { display: none; }
+
+  .card-accent {
+    height: 3px;
+    width: 100%;
+  }
+
+  .card-body { padding: 1.2rem 1.4rem; }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .cat-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.07);
+  }
+  .diff-badge {
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+  }
+  .diff-badge.easy { background: rgba(21,128,61,0.25); color: var(--tag-easy-text); }
+  .diff-badge.medium { background: rgba(146,64,14,0.25); color: var(--tag-medium-text); }
+  .diff-badge.hard { background: rgba(153,27,27,0.25); color: var(--tag-hard-text); }
+
+  .rate-badge {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+  .rate-badge.low { color: #f87171; }
+  .rate-badge.mid { color: var(--accent-js); }
+  .rate-badge.high { color: var(--accent-uml); }
+
+  .card-question {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+
+  .reveal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .reveal-btn:hover { border-color: #3b4260; color: var(--text); }
+  .reveal-btn svg { transition: transform 0.3s; }
+  .card.open .reveal-btn svg { transform: rotate(180deg); }
+
+  .answer-block {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card.open .answer-block { max-height: 600px; }
+
+  .answer-inner {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .answer-inner p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text-mid);
+    margin-bottom: 0.5rem;
+  }
+  .answer-inner ul { padding-left: 1.2rem; margin-bottom: 0.5rem; }
+  .answer-inner li {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-mid);
+    margin-bottom: 0.2rem;
+  }
+  .answer-inner li strong { color: var(--text); }
+  .answer-inner code {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    background: var(--reveal-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.7rem 0.9rem;
+    display: block;
+    white-space: pre;
+    overflow-x: auto;
+    color: #a5f3fc;
+    line-height: 1.6;
+    margin: 0.5rem 0;
+  }
+  .answer-inner .inline-code {
+    display: inline;
+    padding: 0.1em 0.4em;
+    white-space: nowrap;
+    color: #f0abfc;
+    background: rgba(240,171,252,0.1);
+    border: none;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    max-width: 1100px;
+    margin: 0 auto 2rem;
+    padding: 0 2rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.07em; }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    max-width: 1100px;
+    margin: 0 auto 1.5rem;
+    padding: 0 2rem;
+  }
+  .search-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1.2rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input::placeholder { color: var(--text-dim); }
+  .search-input:focus { border-color: #3b4260; }
+
+  /* ── EXPAND ALL ── */
+  .controls {
+    max-width: 1100px;
+    margin: 0 auto 1rem;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0.6rem;
+  }
+  .ctrl-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    padding: 0.4rem 1rem;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ctrl-btn:hover { background: var(--surface2); color: var(--text); }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; padding: 0 1rem 3rem; }
+    .site-header, .filters, .stats-bar, .search-wrap, .controls { padding-left: 1rem; padding-right: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Questions de <span>Soutenance</span><br>— 1ère Année</h1>
+  <p>Cliquez sur une carte pour révéler la réponse. Révisez par catégorie ou cherchez un concept.</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-val" style="color:var(--accent-uml)" id="total-count">0</span><span class="stat-label">Questions</span></div>
+  <div class="stat"><span class="stat-val" style="color:var(--accent-js)">9</span><span class="stat-label">Catégories</span></div>
+  <div class="stat"><span class="stat-val" style="color:var(--accent-poo)">27%</span><span class="stat-label">Taux mini (FK)</span></div>
+  <div class="stat"><span class="stat-val" style="color:var(--accent-git)">93%</span><span class="stat-label">Taux maxi (Git push)</span></div>
+</div>
+
+<div class="search-wrap">
+  <input class="search-input" type="text" placeholder="🔍  Rechercher une question, un concept…" id="searchInput">
+</div>
+
+<div class="controls">
+  <button class="ctrl-btn" onclick="expandAll()">Tout développer</button>
+  <button class="ctrl-btn" onclick="collapseAll()">Tout réduire</button>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-cat="all">Tout</button>
+  <button class="filter-btn" data-cat="UML" style="--c:var(--accent-uml)">UML</button>
+  <button class="filter-btn" data-cat="SQL" style="--c:var(--accent-sql)">SQL</button>
+  <button class="filter-btn" data-cat="JS" style="--c:var(--accent-js)">JavaScript</button>
+  <button class="filter-btn" data-cat="POO" style="--c:var(--accent-poo)">POO PHP</button>
+  <button class="filter-btn" data-cat="HTML" style="--c:var(--accent-html)">HTML/CSS</button>
+  <button class="filter-btn" data-cat="Git" style="--c:var(--accent-git)">Git</button>
+  <button class="filter-btn" data-cat="Docker" style="--c:var(--accent-docker)">Docker</button>
+  <button class="filter-btn" data-cat="Agile" style="--c:var(--accent-agile)">Agile/Scrum</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const CATS = {
+  UML: 'var(--accent-uml)',
+  SQL: 'var(--accent-sql)',
+  JS: 'var(--accent-js)',
+  POO: 'var(--accent-poo)',
+  HTML: 'var(--accent-html)',
+  Git: 'var(--accent-git)',
+  Docker: 'var(--accent-docker)',
+  Agile: 'var(--accent-agile)',
+};
+
+// difficulty: easy / medium / hard
+// rate: success rate string
+const questions = [
+  // ── UML ──────────────────────────────────────────────────────────────────
+  { cat:'UML', diff:'medium', rate:'60%',
+    q: "Quelle est la différence entre &laquo;&nbsp;include&nbsp;&raquo; et &laquo;&nbsp;extend&nbsp;&raquo; en UML ?",
+    a: `<p><strong>&lt;&lt;include&gt;&gt;</strong> représente un comportement <em>obligatoire</em> : le cas d'utilisation inclus est toujours exécuté.</p>
+        <p><strong>&lt;&lt;extend&gt;&gt;</strong> représente un comportement <em>optionnel ou conditionnel</em> : le cas étendu peut être ajouté selon une condition.</p>
+        <ul>
+          <li><strong>include</strong> : « S'authentifier » <em>include</em> « Vérifier les identifiants » → toujours requis</li>
+          <li><strong>extend</strong> : « Passer commande » <em>extend</em> « Appliquer coupon » → seulement si l'utilisateur a un coupon</li>
+        </ul>
+        <p>La flèche pointe vers le cas inclus/étendu avec le stéréotype entre guillemets français.</p>` },
+
+  { cat:'UML', diff:'hard', rate:'47%',
+    q: "Comment représenter correctement les acteurs dans un diagramme de cas d'utilisation ? (notamment l'acteur visiteur)",
+    a: `<p>Un acteur est représenté par un <strong>bonhomme filaire</strong> avec son nom en dessous.</p>
+        <ul>
+          <li>L'acteur <strong>Visiteur</strong> (non authentifié) doit toujours apparaître s'il peut interagir avec le système</li>
+          <li>Acteur primaire (à gauche) : déclenche le cas d'utilisation</li>
+          <li>Acteur secondaire (à droite) : participe ou est notifié</li>
+          <li>Utiliser la <strong>généralisation</strong> si Client et Admin partagent des comportements communs</li>
+        </ul>
+        <p>⚠ Ne pas oublier : Visiteur, Utilisateur authentifié, Admin sont souvent des acteurs distincts.</p>` },
+
+  { cat:'UML', diff:'hard', rate:'40%',
+    q: "Quand utiliser la généralisation dans un diagramme de cas d'utilisation ?",
+    a: `<p>La <strong>généralisation d'acteurs</strong> s'utilise quand un acteur hérite des comportements d'un autre.</p>
+        <ul>
+          <li>Ex : <em>Admin</em> généralise <em>Utilisateur</em> → Admin peut tout faire + des actions supplémentaires</li>
+          <li>La flèche de généralisation va du cas spécifique vers le cas général (triangle creux)</li>
+        </ul>
+        <p>La <strong>généralisation de cas d'utilisation</strong> s'utilise quand un cas spécifique hérite et redéfinit un cas général.</p>
+        <p>Différence avec extend : la généralisation implique héritage, extend implique ajout conditionnel.</p>` },
+
+  { cat:'UML', diff:'hard', rate:'33%',
+    q: "Comment distinguer les différentes flèches dans un diagramme de classe UML ?",
+    a: `<ul>
+          <li><strong>Association simple</strong> : ligne droite — lien entre deux classes</li>
+          <li><strong>Agrégation</strong> : losange vide ◇ — « a un » faible (les parties peuvent exister sans le tout)</li>
+          <li><strong>Composition</strong> : losange plein ◆ — « est composé de » fort (les parties dépendent du tout)</li>
+          <li><strong>Héritage / Généralisation</strong> : flèche triangle creux △ — « est un »</li>
+          <li><strong>Dépendance</strong> : flèche pointillée → — utilise temporairement</li>
+          <li><strong>Réalisation (interface)</strong> : flèche triangle pointillée - - △ — implémente une interface</li>
+        </ul>
+        <p>⚠ La flèche d'héritage pointe vers la <em>classe parente</em>, jamais vers l'enfant.</p>` },
+
+  { cat:'UML', diff:'hard', rate:'27%',
+    q: "Comment placer correctement les clés étrangères dans un diagramme de classe ?",
+    a: `<p>Les clés étrangères <strong>ne doivent JAMAIS apparaître comme attributs</strong> dans les classes d'entités.</p>
+        <ul>
+          <li>La relation entre classes est représentée par une <strong>ligne d'association</strong> avec cardinalités</li>
+          <li>Pour une relation <strong>many-to-many</strong> : créer une <strong>table pivot</strong> (classe associative) qui contient les FK</li>
+          <li>Ex : Étudiant ↔ Cours → classe <em>Inscription</em> avec <span class="inline-code">etudiant_id</span> + <span class="inline-code">cours_id</span> + attributs propres</li>
+        </ul>
+        <p>✅ Correct : Étudiant — (1,*) — Inscription — (*,1) — Cours</p>
+        <p>❌ Incorrect : Étudiant avec attribut <span class="inline-code">cours_id</span></p>` },
+
+  { cat:'UML', diff:'medium', rate:'33%',
+    q: "Quelle est la différence entre agrégation et composition ?",
+    a: `<ul>
+          <li><strong>Agrégation ◇</strong> : relation « faible » — la partie peut exister indépendamment du tout<br>Ex : <em>Équipe</em> ◇— <em>Joueur</em> → un joueur peut exister sans équipe</li>
+          <li><strong>Composition ◆</strong> : relation « forte » — la partie est détruite si le tout est détruit<br>Ex : <em>Commande</em> ◆— <em>LigneCommande</em> → une ligne n'a pas de sens sans commande</li>
+        </ul>
+        <p>La cardinalité côté composition est toujours <strong>1</strong> du côté du tout.</p>` },
+
+  { cat:'UML', diff:'easy', rate:'53%',
+    q: "Qu'est-ce qu'une classe abstraite en UML ? Comment la nommer ?",
+    a: `<p>Une classe abstraite <strong>ne peut pas être instanciée directement</strong>. Elle définit une structure commune pour ses sous-classes.</p>
+        <ul>
+          <li>En UML : le nom est en <em>italique</em> ou avec le stéréotype <span class="inline-code">&lt;&lt;abstract&gt;&gt;</span></li>
+          <li>Contient souvent des méthodes abstraites (aussi en italique)</li>
+          <li>Exemple : <em>Vehicule</em> (abstract) → Voiture, Moto, Camion</li>
+        </ul>
+        <p>Quand l'utiliser : quand plusieurs classes partagent des attributs/méthodes communs mais que la classe mère seule n'a pas de sens métier.</p>` },
+
+  // ── SQL ──────────────────────────────────────────────────────────────────
+  { cat:'SQL', diff:'hard', rate:'27%',
+    q: "Comment filtrer les données par date en SQL ? (fonctions de date)",
+    a: `<ul>
+          <li><span class="inline-code">YEAR(date_col)</span> — extrait l'année</li>
+          <li><span class="inline-code">MONTH(date_col)</span> — extrait le mois (1-12)</li>
+          <li><span class="inline-code">DAY(date_col)</span> / <span class="inline-code">DAYOFMONTH()</span> — extrait le jour</li>
+          <li><span class="inline-code">DATE(datetime_col)</span> — extrait seulement la date</li>
+        </ul>
+        <code>-- Tous les enregistrements de 2025
+SELECT * FROM commandes WHERE YEAR(created_at) = 2025;
+
+-- Mois avec gain > 2000
+SELECT MONTH(created_at) as mois, SUM(montant) as gain
+FROM paiements
+GROUP BY MONTH(created_at)
+HAVING SUM(montant) > 2000;
+
+-- Plage de dates
+SELECT * FROM events
+WHERE created_at BETWEEN '2025-01-01' AND '2025-03-31';</code>` },
+
+  { cat:'SQL', diff:'hard', rate:'30%',
+    q: "Comment écrire une sous-requête SQL ? (ex : utilisateur avec le plus d'items)",
+    a: `<p>Une sous-requête est une requête imbriquée dans une autre.</p>
+        <code>-- Utilisateur avec le plus grand nombre d'items en 2025
+SELECT u.nom, COUNT(i.id) as nb_items
+FROM utilisateurs u
+JOIN items i ON i.user_id = u.id
+WHERE YEAR(i.created_at) = 2025
+GROUP BY u.id, u.nom
+ORDER BY nb_items DESC
+LIMIT 1;
+
+-- Sous-requête pour trouver le max
+SELECT nom FROM produits
+WHERE prix = (SELECT MAX(prix) FROM produits);</code>` },
+
+  { cat:'SQL', diff:'medium', rate:'40%',
+    q: "Quelle est la différence entre WHERE et HAVING en SQL ?",
+    a: `<ul>
+          <li><strong>WHERE</strong> : filtre les lignes <em>avant</em> l'agrégation — s'applique sur les colonnes brutes</li>
+          <li><strong>HAVING</strong> : filtre les groupes <em>après</em> l'agrégation — s'applique sur les fonctions d'agrégation</li>
+        </ul>
+        <code>-- WHERE filtre avant GROUP BY
+SELECT categorie, COUNT(*) as total
+FROM produits
+WHERE prix > 10          -- filtre les produits > 10€
+GROUP BY categorie
+HAVING COUNT(*) > 5;    -- garde seulement les catégories avec > 5 produits</code>
+        <p>⚠ On ne peut pas utiliser <span class="inline-code">HAVING SUM(montant) > 2000</span> avec WHERE, car SUM n'existe pas encore.</p>` },
+
+  { cat:'SQL', diff:'easy', rate:'67%',
+    q: "Comment fonctionne un JOIN en SQL ? Différence INNER JOIN vs LEFT JOIN ?",
+    a: `<ul>
+          <li><strong>INNER JOIN</strong> : retourne uniquement les lignes qui ont une correspondance dans les deux tables</li>
+          <li><strong>LEFT JOIN</strong> : retourne toutes les lignes de la table gauche + les correspondances de droite (NULL si pas de correspondance)</li>
+          <li><strong>RIGHT JOIN</strong> : inverse du LEFT JOIN</li>
+        </ul>
+        <code>-- INNER JOIN : seulement les clients qui ont des commandes
+SELECT c.nom, o.total
+FROM clients c
+INNER JOIN commandes o ON o.client_id = c.id;
+
+-- LEFT JOIN : tous les clients, même sans commande
+SELECT c.nom, o.total
+FROM clients c
+LEFT JOIN commandes o ON o.client_id = c.id;</code>` },
+
+  { cat:'SQL', diff:'easy', rate:'73%',
+    q: "Comment utiliser les fonctions d'agrégation COUNT, SUM, AVG, MAX, MIN ?",
+    a: `<p>Les fonctions d'agrégation calculent une valeur sur un ensemble de lignes.</p>
+        <code>-- Nombre total d'utilisateurs
+SELECT COUNT(*) FROM utilisateurs;
+
+-- Nombre de commandes par client
+SELECT client_id, COUNT(*) as nb_commandes
+FROM commandes
+GROUP BY client_id;
+
+-- Revenu total, moyen, max par mois
+SELECT MONTH(date) as mois,
+       SUM(montant) as total,
+       AVG(montant) as moyenne,
+       MAX(montant) as max_commande
+FROM commandes
+GROUP BY MONTH(date);</code>` },
+
+  { cat:'SQL', diff:'easy', rate:'80%',
+    q: "Comment utiliser WHERE avec plusieurs conditions (AND, OR, IN, LIKE, BETWEEN) ?",
+    a: `<code>-- AND / OR
+SELECT * FROM produits
+WHERE prix > 50 AND categorie = 'électronique';
+
+SELECT * FROM users
+WHERE role = 'admin' OR email LIKE '%@company.com';
+
+-- IN : liste de valeurs
+SELECT * FROM commandes
+WHERE statut IN ('en_attente', 'en_cours');
+
+-- BETWEEN : plage inclusive
+SELECT * FROM produits WHERE prix BETWEEN 100 AND 500;
+
+-- LIKE : recherche textuelle (% = n'importe quoi)
+SELECT * FROM users WHERE nom LIKE 'A%';  -- commence par A
+SELECT * FROM users WHERE email LIKE '%@gmail.com';</code>` },
+
+  { cat:'SQL', diff:'medium', rate:'50%',
+    q: "Comment écrire un UPDATE et un INSERT en SQL ?",
+    a: `<code>-- INSERT : ajouter un enregistrement
+INSERT INTO utilisateurs (nom, email, role)
+VALUES ('Alice Dupont', 'alice@example.com', 'client');
+
+-- UPDATE : modifier un enregistrement
+UPDATE commandes
+SET statut = 'livree', updated_at = NOW()
+WHERE id = 42;
+
+-- UPDATE plusieurs lignes
+UPDATE produits
+SET prix = prix * 0.9     -- remise 10%
+WHERE categorie = 'soldé';
+
+-- ⚠ Toujours utiliser WHERE pour UPDATE/DELETE !</code>` },
+
+  // ── JS ───────────────────────────────────────────────────────────────────
+  { cat:'JS', diff:'easy', rate:'73%',
+    q: "Comment trouver le mot le plus long (ou le plus court) dans une chaîne ?",
+    a: `<code>function motPlusLong(phrase) {
+  const mots = phrase.split(' ');
+  let plusLong = '';
+  for (let mot of mots) {
+    if (mot.length > plusLong.length) {
+      plusLong = mot;
+    }
+  }
+  return plusLong;
+}
+// "Le développement web est fascinant" → "développement"
+
+function motPlusCourt(phrase) {
+  const mots = phrase.split(' ');
+  let plusCourt = mots[0];
+  for (let mot of mots) {
+    if (mot.length < plusCourt.length) {
+      plusCourt = mot;
+    }
+  }
+  return plusCourt;
+}</code>` },
+
+  { cat:'JS', diff:'medium', rate:'60%',
+    q: "Comment compter les occurrences de chaque caractère dans une chaîne ?",
+    a: `<code>function compterOccurrences(str) {
+  const result = {};
+  for (let char of str) {
+    result[char] = (result[char] || 0) + 1;
+  }
+  return result;
+}
+// "hello" → {h:1, e:1, l:2, o:1}
+
+// Variante : compter un caractère spécifique
+function compterChar(str, char) {
+  let count = 0;
+  for (let c of str) {
+    if (c === char) count++;
+  }
+  return count;
+}</code>` },
+
+  { cat:'JS', diff:'medium', rate:'47%',
+    q: "Comment inverser une chaîne sans utiliser la méthode reverse() ?",
+    a: `<code>// Méthode 1 : boucle for
+function inverser(str) {
+  let result = '';
+  for (let i = str.length - 1; i >= 0; i--) {
+    result += str[i];
+  }
+  return result;
+}
+
+// Méthode 2 : reduce
+function inverser2(str) {
+  return str.split('').reduce((acc, char) => char + acc, '');
+}
+
+// "hello" → "olleh"</code>` },
+
+  { cat:'JS', diff:'medium', rate:'40%',
+    q: "Comment vérifier si une chaîne est un palindrome ?",
+    a: `<code>function estPalindrome(str) {
+  // Normaliser : minuscules, sans espaces
+  const clean = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+  
+  // Comparer avec la version inversée
+  for (let i = 0; i < Math.floor(clean.length / 2); i++) {
+    if (clean[i] !== clean[clean.length - 1 - i]) {
+      return false;
+    }
+  }
+  return true;
+}
+// "radar" → true
+// "Kayak" → true
+// "hello" → false</code>` },
+
+  { cat:'JS', diff:'medium', rate:'30%',
+    q: "Comment vérifier si deux chaînes sont des anagrammes ?",
+    a: `<code>function estAnagramme(str1, str2) {
+  if (str1.length !== str2.length) return false;
+  
+  // Compter les occurrences dans chaque chaîne
+  const count = {};
+  
+  for (let c of str1.toLowerCase()) {
+    count[c] = (count[c] || 0) + 1;
+  }
+  for (let c of str2.toLowerCase()) {
+    count[c] = (count[c] || 0) - 1;
+  }
+  
+  // Si tout est à 0, c'est un anagramme
+  return Object.values(count).every(v => v === 0);
+}
+// "listen" / "silent" → true
+// "hello" / "world" → false</code>` },
+
+  { cat:'JS', diff:'hard', rate:'33%',
+    q: "Comment implémenter le tri à bulles (bubble sort) ?",
+    a: `<code>function bubbleSort(arr) {
+  const n = arr.length;
+  
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = 0; j < n - i - 1; j++) {
+      if (arr[j] > arr[j + 1]) {
+        // Échanger les éléments
+        let temp = arr[j];
+        arr[j] = arr[j + 1];
+        arr[j + 1] = temp;
+      }
+    }
+  }
+  return arr;
+}
+// [64, 34, 25, 12, 22, 11, 90] → [11, 12, 22, 25, 34, 64, 90]</code>
+        <p>Complexité : O(n²) — simple mais inefficace pour les grands tableaux.</p>` },
+
+  { cat:'JS', diff:'hard', rate:'28%',
+    q: "Comment valider les parenthèses équilibrées ?",
+    a: `<code>function parenthesesValides(str) {
+  const stack = [];
+  const ouvrantes = { '(': ')', '[': ']', '{': '}' };
+  const fermantes = new Set([')', ']', '}']);
+  
+  for (let char of str) {
+    if (ouvrantes[char]) {
+      stack.push(ouvrantes[char]); // empile la fermante attendue
+    } else if (fermantes.has(char)) {
+      if (stack.pop() !== char) return false;
+    }
+  }
+  
+  return stack.length === 0;
+}
+// "(())" → true
+// "{[()]}" → true
+// "(()" → false
+// "([)]" → false</code>` },
+
+  { cat:'JS', diff:'hard', rate:'25%',
+    q: "Comment compresser une chaîne de caractères ? (ex: aaabbbccccc → a3b3c5)",
+    a: `<code>function compresser(str) {
+  if (str.length === 0) return '';
+  
+  let result = '';
+  let count = 1;
+  
+  for (let i = 1; i <= str.length; i++) {
+    if (i < str.length && str[i] === str[i - 1]) {
+      count++;
+    } else {
+      result += str[i - 1] + count;
+      count = 1;
+    }
+  }
+  
+  // Retourner la version compressée seulement si plus courte
+  return result.length < str.length ? result : str;
+}
+// "aaabbbccccc" → "a3b3c5"
+// "abc" → "abc" (pas de compression)</code>` },
+
+  { cat:'JS', diff:'hard', rate:'30%',
+    q: "Comment trouver les paires dont la somme est égale à X ?",
+    a: `<code>function trouverPaires(arr, cible) {
+  const paires = [];
+  const vus = new Set();
+  
+  for (let nb of arr) {
+    const complement = cible - nb;
+    if (vus.has(complement)) {
+      paires.push([complement, nb]);
+    }
+    vus.add(nb);
+  }
+  
+  return paires;
+}
+// [3, 1, 5, 7, 9, 2, 6, 4, 8], cible=10
+// → [[3,7], [1,9], [2,8], [4,6]]</code>` },
+
+  { cat:'JS', diff:'easy', rate:'67%',
+    q: "Comment vérifier si un élément existe dans un tableau ? Comment trouver son index ?",
+    a: `<code>const fruits = ['pomme', 'banane', 'cerise'];
+
+// Vérifier l'existence
+fruits.includes('banane');         // true
+fruits.indexOf('cerise');          // 2  (-1 si absent)
+fruits.findIndex(f => f === 'pomme'); // 0
+
+// Trouver un objet dans un tableau
+const users = [{id:1, nom:'Alice'}, {id:2, nom:'Bob'}];
+const user = users.find(u => u.id === 2);  // {id:2, nom:'Bob'}
+
+// Filtrer
+const grands = [1, 5, 3, 8, 2].filter(n => n > 4); // [5, 8]</code>` },
+
+  // ── POO ──────────────────────────────────────────────────────────────────
+  { cat:'POO', diff:'easy', rate:'83%',
+    q: "Quelle est la différence entre public, private et protected en PHP ?",
+    a: `<ul>
+          <li><strong>public</strong> : accessible partout — depuis la classe, les sous-classes, et l'extérieur</li>
+          <li><strong>protected</strong> : accessible depuis la classe et ses sous-classes uniquement</li>
+          <li><strong>private</strong> : accessible uniquement depuis la classe qui le déclare (pas dans les sous-classes)</li>
+        </ul>
+        <code>class Animal {
+    public $nom;          // partout
+    protected $age;       // classe + sous-classes
+    private $secretDNA;   // seulement Animal
+
+    public function getNom() { return $this->nom; }
+    protected function getAge() { return $this->age; }
+}
+
+class Chien extends Animal {
+    public function infos() {
+        echo $this->nom;   // ✅ public
+        echo $this->age;   // ✅ protected
+        // echo $this->secretDNA; // ❌ private
+    }
+}</code>` },
+
+  { cat:'POO', diff:'easy', rate:'80%',
+    q: "Comment créer une classe avec héritage en PHP ?",
+    a: `<code>class Vehicule {
+    protected string $marque;
+    protected int $annee;
+
+    public function __construct(string $marque, int $annee) {
+        $this->marque = $marque;
+        $this->annee  = $annee;
+    }
+
+    public function getInfo(): string {
+        return "{$this->marque} ({$this->annee})";
+    }
+}
+
+class Voiture extends Vehicule {
+    private int $nbPortes;
+
+    public function __construct(string $marque, int $annee, int $nbPortes) {
+        parent::__construct($marque, $annee); // appel constructeur parent
+        $this->nbPortes = $nbPortes;
+    }
+
+    public function getInfo(): string {
+        return parent::getInfo() . " - {$this->nbPortes} portes";
+    }
+}
+
+$v = new Voiture('Renault', 2023, 5);
+echo $v->getInfo(); // Renault (2023) - 5 portes</code>` },
+
+  { cat:'POO', diff:'easy', rate:'73%',
+    q: "Comment créer un constructeur en PHP (__construct) ?",
+    a: `<code>class Utilisateur {
+    private string $nom;
+    private string $email;
+    private static int $compteur = 0; // propriété statique
+
+    public function __construct(string $nom, string $email) {
+        $this->nom   = $nom;
+        $this->email = $email;
+        self::$compteur++;  // incrémente à chaque instanciation
+    }
+
+    public function getNom(): string { return $this->nom; }
+    public function getEmail(): string { return $this->email; }
+    
+    public static function getCompteur(): int {
+        return self::$compteur;
+    }
+}
+
+$u1 = new Utilisateur('Alice', 'alice@mail.com');
+$u2 = new Utilisateur('Bob',   'bob@mail.com');
+echo Utilisateur::getCompteur(); // 2</code>` },
+
+  { cat:'POO', diff:'medium', rate:'67%',
+    q: "Qu'est-ce qu'une classe abstraite en PHP ? Comment l'utiliser ?",
+    a: `<code>abstract class Forme {
+    protected string $couleur;
+
+    public function __construct(string $couleur) {
+        $this->couleur = $couleur;
+    }
+
+    // Méthode abstraite : doit être implémentée par les sous-classes
+    abstract public function calculerSurface(): float;
+
+    // Méthode concrète : partagée par toutes les sous-classes
+    public function decrire(): string {
+        return "Forme {$this->couleur}, surface: " . $this->calculerSurface();
+    }
+}
+
+class Rectangle extends Forme {
+    public function __construct(
+        private float $largeur,
+        private float $hauteur,
+        string $couleur
+    ) { parent::__construct($couleur); }
+
+    public function calculerSurface(): float {
+        return $this->largeur * $this->hauteur;
+    }
+}
+
+// new Forme('rouge'); // ❌ Erreur : classe abstraite
+$r = new Rectangle(5, 3, 'rouge');
+echo $r->decrire(); // Forme rouge, surface: 15</code>` },
+
+  { cat:'POO', diff:'hard', rate:'33%',
+    q: "Qu'est-ce que le polymorphisme ? Comment l'implémenter en PHP ?",
+    a: `<p>Le polymorphisme permet à des objets de types différents d'être traités de manière uniforme via une interface commune.</p>
+        <code>abstract class Animal {
+    abstract public function parler(): string;
+}
+
+class Chien extends Animal {
+    public function parler(): string { return "Woof!"; }
+}
+
+class Chat extends Animal {
+    public function parler(): string { return "Miaou!"; }
+}
+
+class Canari extends Animal {
+    public function parler(): string { return "Tweet!"; }
+}
+
+// POLYMORPHISME : même appel, comportements différents
+$animaux = [new Chien(), new Chat(), new Canari()];
+foreach ($animaux as $animal) {
+    echo $animal->parler() . "\n"; // Woof! / Miaou! / Tweet!
+}
+
+// Utilité : on peut ajouter un nouvel Animal sans modifier ce code</code>` },
+
+  { cat:'POO', diff:'hard', rate:'40%',
+    q: "Comment utiliser les méthodes et propriétés statiques (static) en PHP ?",
+    a: `<p>Une méthode/propriété statique appartient à la <strong>classe</strong>, pas aux instances.</p>
+        <code>class Calculatrice {
+    // Méthode statique : appelée sans instanciation
+    public static function multiplication(float $a, float $b): float {
+        return $a * $b;
+    }
+
+    public static function addition(float $a, float $b): float {
+        return $a + $b;
+    }
+}
+
+// Appel via :: (double deux-points)
+echo Calculatrice::multiplication(5, 3); // 15
+echo Calculatrice::addition(2, 8);       // 10
+
+// Propriété statique partagée par toutes les instances
+class Compteur {
+    private static int $nb = 0;
+    public function __construct() { self::$nb++; }
+    public static function get(): int { return self::$nb; }
+}</code>` },
+
+  { cat:'POO', diff:'hard', rate:'27%',
+    q: "Quelle est la différence entre $this, self et parent en PHP ?",
+    a: `<ul>
+          <li><strong>$this</strong> : référence l'instance courante (objet). Utilisé pour les méthodes/propriétés d'instance.</li>
+          <li><strong>self</strong> : référence la classe courante (pas l'instance). Utilisé pour les membres statiques, constantes.</li>
+          <li><strong>parent</strong> : référence la classe parente. Utilisé pour appeler le constructeur ou une méthode parente.</li>
+        </ul>
+        <code>class Base {
+    protected static string $nom = 'Base';
+    protected int $valeur;
+
+    public function __construct(int $v) { $this->valeur = $v; }
+
+    public function getValeur(): int { return $this->valeur; } // $this
+    public static function getNom(): string { return self::$nom; } // self
+}
+
+class Enfant extends Base {
+    public function __construct(int $v) {
+        parent::__construct($v); // parent pour appeler le constructeur
+        $this->valeur *= 2;
+    }
+
+    public function afficher(): string {
+        return parent::getNom() . ': ' . $this->valeur; // parent + $this
+    }
+}</code>` },
+
+  { cat:'POO', diff:'medium', rate:'47%',
+    q: "Qu'est-ce que l'encapsulation en POO ? Pourquoi est-elle importante ?",
+    a: `<p>L'encapsulation consiste à <strong>cacher les détails internes</strong> d'un objet et n'exposer que ce qui est nécessaire.</p>
+        <ul>
+          <li>Protège les données contre les modifications accidentelles</li>
+          <li>Permet de valider les données dans les setters</li>
+          <li>Facilite la maintenance (on peut changer l'implémentation sans affecter le code extérieur)</li>
+        </ul>
+        <code>class CompteBancaire {
+    private float $solde = 0;
+
+    public function getSolde(): float { return $this->solde; }
+
+    public function deposer(float $montant): void {
+        if ($montant <= 0) throw new Exception("Montant invalide");
+        $this->solde += $montant;
+    }
+
+    public function retirer(float $montant): void {
+        if ($montant > $this->solde) throw new Exception("Solde insuffisant");
+        $this->solde -= $montant;
+    }
+}
+// $compte->solde = -500; ❌ impossible (private)</code>` },
+
+  { cat:'POO', diff:'medium', rate:'30%',
+    q: "Quelle est la différence entre une interface et une classe abstraite en PHP ?",
+    a: `<table style="font-size:0.82rem;border-collapse:collapse;width:100%;margin-bottom:0.5rem">
+          <tr style="background:rgba(255,255,255,0.05)"><th style="padding:0.3rem 0.5rem;text-align:left">Interface</th><th style="padding:0.3rem 0.5rem;text-align:left">Classe Abstraite</th></tr>
+          <tr><td style="padding:0.3rem 0.5rem">Aucune implémentation</td><td style="padding:0.3rem 0.5rem">Peut avoir des méthodes concrètes</td></tr>
+          <tr style="background:rgba(255,255,255,0.03)"><td style="padding:0.3rem 0.5rem">Une classe peut implémenter plusieurs interfaces</td><td style="padding:0.3rem 0.5rem">Héritage simple uniquement</td></tr>
+          <tr><td style="padding:0.3rem 0.5rem">Toutes les méthodes sont publiques</td><td style="padding:0.3rem 0.5rem">Méthodes public/protected</td></tr>
+          <tr style="background:rgba(255,255,255,0.03)"><td style="padding:0.3rem 0.5rem">Définit un contrat</td><td style="padding:0.3rem 0.5rem">Partage du code + contrat</td></tr>
+        </table>
+        <code>interface Payable {
+    public function payer(float $montant): bool;
+}
+
+interface Remboursable {
+    public function rembourser(float $montant): bool;
+}
+
+// Une classe peut implémenter plusieurs interfaces
+class CarteBleue implements Payable, Remboursable {
+    public function payer(float $montant): bool { /* ... */ return true; }
+    public function rembourser(float $montant): bool { /* ... */ return true; }
+}</code>` },
+
+  // ── HTML/CSS ─────────────────────────────────────────────────────────────
+  { cat:'HTML', diff:'easy', rate:'73%',
+    q: "Quelles sont les balises sémantiques HTML5 et quand les utiliser ?",
+    a: `<ul>
+          <li><strong>&lt;header&gt;</strong> : en-tête de page ou de section</li>
+          <li><strong>&lt;nav&gt;</strong> : liens de navigation principaux</li>
+          <li><strong>&lt;main&gt;</strong> : contenu principal (unique par page)</li>
+          <li><strong>&lt;article&gt;</strong> : contenu autonome et réutilisable (article de blog, produit)</li>
+          <li><strong>&lt;section&gt;</strong> : regroupement thématique avec un titre</li>
+          <li><strong>&lt;aside&gt;</strong> : contenu secondaire lié au contenu principal (sidebar, publicité)</li>
+          <li><strong>&lt;footer&gt;</strong> : pied de page ou de section</li>
+          <li><strong>&lt;figure&gt; / &lt;figcaption&gt;</strong> : image avec légende</li>
+        </ul>
+        <p>Pourquoi sémantique ? Meilleur SEO, accessibilité (lecteurs d'écran), et code plus lisible.</p>` },
+
+  { cat:'HTML', diff:'hard', rate:'47%',
+    q: "Quelle est la différence entre les valeurs de display : block, inline, inline-block, flex, grid ?",
+    a: `<ul>
+          <li><strong>block</strong> : prend toute la largeur disponible, crée un retour à la ligne. Ex : div, p, h1</li>
+          <li><strong>inline</strong> : prend seulement la largeur du contenu, pas de largeur/hauteur forcée. Ex : span, a</li>
+          <li><strong>inline-block</strong> : inline mais accepte width/height/margin. Ex : boutons</li>
+          <li><strong>flex</strong> : conteneur flexbox — mise en page 1D (ligne ou colonne)</li>
+          <li><strong>grid</strong> : conteneur CSS Grid — mise en page 2D (lignes ET colonnes)</li>
+          <li><strong>none</strong> : l'élément est retiré du flux, invisible et sans espace</li>
+        </ul>
+        <p><strong>display:none</strong> vs <strong>visibility:hidden</strong> : none supprime l'espace, hidden le cache mais conserve l'espace.</p>` },
+
+  { cat:'HTML', diff:'medium', rate:'40%',
+    q: "Quelle est la différence entre div et span ?",
+    a: `<ul>
+          <li><strong>&lt;div&gt;</strong> : élément de niveau <em>bloc</em> — conteneur générique pour regrouper des éléments block-level</li>
+          <li><strong>&lt;span&gt;</strong> : élément <em>inline</em> — conteneur générique pour styliser du texte ou des éléments inline</li>
+        </ul>
+        <code>&lt;!-- div : conteneur de blocs -->
+&lt;div class="card"&gt;
+  &lt;h2&gt;Titre&lt;/h2&gt;
+  &lt;p&gt;Texte avec &lt;span style="color:red"&gt;mot coloré&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code>
+        <p>Règle : utiliser les balises sémantiques en priorité (section, article…), div/span uniquement quand aucune balise sémantique ne convient.</p>` },
+
+  { cat:'HTML', diff:'easy', rate:'67%',
+    q: "Quelle est la différence entre margin et padding ?",
+    a: `<p>Le <strong>Box Model</strong> CSS : contenu → padding → border → margin</p>
+        <ul>
+          <li><strong>padding</strong> : espace <em>intérieur</em> entre le contenu et la bordure — fait partie de la boîte, hérite du background</li>
+          <li><strong>margin</strong> : espace <em>extérieur</em> entre la boîte et les éléments voisins — transparent</li>
+        </ul>
+        <code>/* box-sizing: border-box → width inclut padding + border */
+.box {
+  box-sizing: border-box;
+  width: 300px;
+  padding: 20px;    /* espace intérieur */
+  border: 2px solid;
+  margin: 16px;     /* espace extérieur */
+}</code>
+        <p>⚠ <strong>margin collapse</strong> : les marges verticales adjacentes fusionnent (prennent la valeur max).</p>` },
+
+  { cat:'HTML', diff:'medium', rate:'53%',
+    q: "Expliquez le Box Model CSS. Comment fonctionne box-sizing ?",
+    a: `<p>Chaque élément HTML est une boîte rectangulaire composée de 4 couches :</p>
+        <ul>
+          <li><strong>content</strong> : la zone du contenu (text, image…)</li>
+          <li><strong>padding</strong> : espace entre le contenu et la bordure</li>
+          <li><strong>border</strong> : bordure autour du padding</li>
+          <li><strong>margin</strong> : espace extérieur</li>
+        </ul>
+        <code>/* content-box (défaut) : width = contenu seulement */
+.default { width: 200px; padding: 20px; }
+/* largeur réelle = 200 + 20*2 = 240px */
+
+/* border-box : width = contenu + padding + border */
+.better {
+  box-sizing: border-box;
+  width: 200px; padding: 20px;
+}
+/* largeur réelle = 200px (padding inclus) */
+
+/* Bonne pratique globale : */
+*, *::before, *::after { box-sizing: border-box; }</code>` },
+
+  { cat:'HTML', diff:'hard', rate:'30%',
+    q: "Quelle est la différence entre display:none et visibility:hidden ?",
+    a: `<ul>
+          <li><strong>display: none</strong> : l'élément est complètement retiré du flux — il n'occupe <em>aucun espace</em>, comme s'il n'existait pas</li>
+          <li><strong>visibility: hidden</strong> : l'élément est invisible mais <em>conserve son espace</em> dans le flux</li>
+          <li><strong>opacity: 0</strong> : l'élément est transparent mais conserve espace et interactivité</li>
+        </ul>
+        <code>/* display:none — espace supprimé */
+.hidden-none { display: none; }
+
+/* visibility:hidden — espace conservé */
+.hidden-vis { visibility: hidden; }
+
+/* opacity:0 — invisible mais cliquable ! */
+.hidden-opacity { opacity: 0; }</code>
+        <p>Pour les animations d'apparition, utiliser <span class="inline-code">opacity</span> + <span class="inline-code">transition</span> car <span class="inline-code">display</span> n'est pas animable.</p>` },
+
+  // ── GIT ──────────────────────────────────────────────────────────────────
+  { cat:'Git', diff:'easy', rate:'93%',
+    q: "Quelles sont les étapes pour pusher du code sur GitHub ?",
+    a: `<code># 1. Vérifier l'état des modifications
+git status
+
+# 2. Ajouter les fichiers à l'index (staging)
+git add .                    # tous les fichiers
+git add fichier.php          # un fichier spécifique
+
+# 3. Créer un commit avec un message
+git commit -m "feat: ajouter la page de connexion"
+
+# 4. Pousser vers le dépôt distant
+git push origin main         # ou master / nom-de-branche
+
+# Première fois sur un nouveau dépôt :
+git remote add origin https://github.com/user/repo.git
+git push -u origin main</code>` },
+
+  { cat:'Git', diff:'hard', rate:'33%',
+    q: "Quelle est la différence entre git reset et git restore ?",
+    a: `<ul>
+          <li><strong>git restore</strong> : annule les modifications dans le <em>répertoire de travail</em> — ne touche pas l'historique</li>
+          <li><strong>git reset</strong> : déplace le pointeur HEAD — peut modifier l'historique des commits</li>
+        </ul>
+        <code># git restore : annuler des modifications non commitées
+git restore fichier.php          # annule dans working dir
+git restore --staged fichier.php # retire du staging (index)
+
+# git reset : revenir à un commit précédent
+git reset --soft HEAD~1   # annule commit, garde changements stagés
+git reset --mixed HEAD~1  # annule commit, garde changements non stagés
+git reset --hard HEAD~1   # ⚠ annule TOUT (commit + changements)</code>
+        <p>Règle : <span class="inline-code">git restore</span> pour les fichiers, <span class="inline-code">git reset</span> pour les commits.</p>` },
+
+  { cat:'Git', diff:'medium', rate:'47%',
+    q: "Quelle est la différence entre git merge et git rebase ?",
+    a: `<ul>
+          <li><strong>git merge</strong> : crée un commit de fusion qui unit deux branches — l'historique est préservé (non-linéaire)</li>
+          <li><strong>git rebase</strong> : rejoue les commits d'une branche au-dessus d'une autre — historique linéaire et propre</li>
+        </ul>
+        <code># Merge : préserve tout l'historique
+git checkout main
+git merge feature/login
+# Crée un "Merge commit"
+
+# Rebase : historique linéaire
+git checkout feature/login
+git rebase main
+# Les commits de feature sont réécrits au-dessus de main</code>
+        <p>Règle : <strong>merge</strong> pour les branches publiques/partagées. <strong>rebase</strong> pour nettoyer une branche locale avant de la merger.</p>` },
+
+  { cat:'Git', diff:'medium', rate:'60%',
+    q: "Quel est le rôle de git add ? Qu'est-ce que la zone de staging ?",
+    a: `<p>Git fonctionne en 3 zones :</p>
+        <ul>
+          <li><strong>Working Directory</strong> : vos fichiers locaux modifiés</li>
+          <li><strong>Staging Area (Index)</strong> : les changements préparés pour le prochain commit</li>
+          <li><strong>Repository</strong> : l'historique des commits</li>
+        </ul>
+        <code>git add fichier.php      # ajoute au staging
+git add .               # ajoute tous les fichiers modifiés
+git add -p              # ajoute interactivement (par morceaux)
+
+git status              # voir ce qui est stagé/non stagé
+git diff                # diff working dir vs staging
+git diff --staged       # diff staging vs dernier commit</code>
+        <p>L'intérêt du staging : pouvoir choisir précisément quels changements inclure dans un commit.</p>` },
+
+  { cat:'Git', diff:'medium', rate:'53%',
+    q: "Quelle est la différence entre git pull et git fetch ?",
+    a: `<ul>
+          <li><strong>git fetch</strong> : télécharge les changements distants <em>sans</em> les fusionner — met à jour les références distantes</li>
+          <li><strong>git pull</strong> : = <span class="inline-code">git fetch</span> + <span class="inline-code">git merge</span> automatique</li>
+        </ul>
+        <code># fetch : inspecter avant de fusionner
+git fetch origin
+git log origin/main    # voir les nouveaux commits distants
+git merge origin/main  # fusionner manuellement si ok
+
+# pull : fetch + merge en une commande
+git pull origin main
+
+# pull avec rebase (préféré par certains)
+git pull --rebase origin main</code>
+        <p>Bonne pratique : utiliser <span class="inline-code">git fetch</span> + inspection avant de fusionner dans un projet critique.</p>` },
+
+  { cat:'Git', diff:'easy', rate:'67%',
+    q: "Comment créer une branche et basculer entre branches ?",
+    a: `<code># Créer et basculer (ancienne syntaxe)
+git branch feature/login
+git checkout feature/login
+
+# Créer et basculer (nouvelle syntaxe, préférée)
+git switch -c feature/login
+
+# Lister les branches
+git branch           # locales
+git branch -r        # distantes
+git branch -a        # toutes
+
+# Basculer vers une branche existante
+git switch main
+git checkout main    # ancienne syntaxe
+
+# Supprimer une branche
+git branch -d feature/login      # si mergée
+git branch -D feature/login      # forcer la suppression</code>` },
+
+  // ── DOCKER ───────────────────────────────────────────────────────────────
+  { cat:'Docker', diff:'easy', rate:'80%',
+    q: "Qu'est-ce que Docker et quel est son intérêt ?",
+    a: `<p>Docker est une plateforme de <strong>conteneurisation</strong> qui permet d'empaqueter une application et ses dépendances dans un conteneur isolé.</p>
+        <ul>
+          <li><strong>Portabilité</strong> : "ça tourne sur ma machine" → ça tourne partout</li>
+          <li><strong>Isolation</strong> : chaque conteneur est indépendant</li>
+          <li><strong>Reproductibilité</strong> : même environnement en dev, test, prod</li>
+          <li><strong>Légèreté</strong> : partage le kernel de l'hôte (contrairement aux VMs)</li>
+          <li><strong>Rapidité</strong> : démarrage en secondes vs minutes pour une VM</li>
+        </ul>
+        <p>Avant Docker : les équipes utilisaient des <strong>machines virtuelles</strong> (VirtualBox, VMware) — plus lourdes car chaque VM inclut un OS complet.</p>` },
+
+  { cat:'Docker', diff:'medium', rate:'60%',
+    q: "Quelle est la différence entre une Image et un Container Docker ?",
+    a: `<ul>
+          <li><strong>Image</strong> : modèle en lecture seule (comme une classe en POO) — définit l'environnement (OS, dépendances, code)</li>
+          <li><strong>Container</strong> : instance en cours d'exécution d'une image (comme un objet instancié) — a son propre état</li>
+        </ul>
+        <code># Lister les images disponibles
+docker images
+
+# Lancer un container depuis une image
+docker run -d -p 8080:80 --name mon-app nginx
+
+# Lister les containers en cours
+docker ps
+
+# Arrêter / supprimer un container
+docker stop mon-app
+docker rm mon-app
+
+# Construire une image depuis un Dockerfile
+docker build -t mon-image:1.0 .</code>
+        <p>Analogie : Image = recette de cuisine / Container = plat préparé</p>` },
+
+  { cat:'Docker', diff:'hard', rate:'32%',
+    q: "Qu'existait-il avant Docker ? Quelle est la différence VM vs Conteneur ?",
+    a: `<p>Avant Docker : <strong>machines virtuelles</strong> (VMs) via des hyperviseurs (VMware, VirtualBox, Hyper-V).</p>
+        <ul>
+          <li><strong>VM</strong> : émule un ordinateur complet avec son propre OS (noyau inclus) → lourd (plusieurs Go), démarrage lent (minutes), forte isolation</li>
+          <li><strong>Conteneur</strong> : partage le noyau (kernel) du système hôte → léger (Mo), démarrage rapide (secondes), isolation logicielle</li>
+        </ul>
+        <code># Architecture VM : Matériel → Hyperviseur → OS Invité → App
+# Architecture Docker : Matériel → OS Hôte → Docker Engine → Container (App)</code>
+        <p>Cas d'usage : VM pour isoler des OS différents. Docker pour déployer des applications de manière cohérente.</p>` },
+
+  { cat:'Docker', diff:'medium', rate:'48%',
+    q: "Qu'est-ce qu'un Dockerfile ? Quelles sont les instructions principales ?",
+    a: `<code># Dockerfile pour une application PHP
+FROM php:8.2-apache          # image de base
+
+WORKDIR /var/www/html        # répertoire de travail
+
+COPY . .                     # copier les fichiers locaux
+
+RUN apt-get update && \      # exécuter des commandes à la construction
+    apt-get install -y zip
+
+EXPOSE 80                    # port exposé
+
+CMD ["apache2-foreground"]   # commande au démarrage du container</code>
+        <ul>
+          <li><strong>FROM</strong> : image de base</li>
+          <li><strong>WORKDIR</strong> : répertoire de travail dans le container</li>
+          <li><strong>COPY</strong> : copier des fichiers hôte → container</li>
+          <li><strong>RUN</strong> : exécuté pendant la construction de l'image</li>
+          <li><strong>EXPOSE</strong> : déclare le port (documentation)</li>
+          <li><strong>CMD</strong> : commande au démarrage du container</li>
+        </ul>` },
+
+  // ── AGILE ─────────────────────────────────────────────────────────────────
+  { cat:'Agile', diff:'medium', rate:'48%',
+    q: "Qu'est-ce que le Backlog dans Scrum ?",
+    a: `<p>Le <strong>Product Backlog</strong> est une liste ordonnée de tout ce qui est nécessaire pour le produit.</p>
+        <ul>
+          <li>Géré par le <strong>Product Owner</strong></li>
+          <li>Contient des <strong>User Stories</strong>, <strong>Epics</strong>, bugs, tâches techniques</li>
+          <li>Priorisé selon la valeur métier</li>
+          <li>Toujours en évolution (vivant)</li>
+        </ul>
+        <p>Le <strong>Sprint Backlog</strong> est le sous-ensemble du Product Backlog sélectionné pour un sprint.</p>
+        <p>Format d'une User Story : <em>"En tant que [rôle], je veux [action] afin de [bénéfice]"</em></p>` },
+
+  { cat:'Agile', diff:'medium', rate:'56%',
+    q: "Quelle est la différence entre une Epic et une User Story ?",
+    a: `<ul>
+          <li><strong>Epic</strong> : grande fonctionnalité qui ne peut pas être réalisée en un sprint — se décompose en plusieurs User Stories<br>Ex : « Gestion des utilisateurs »</li>
+          <li><strong>User Story</strong> : fonctionnalité petite et réalisable en un sprint<br>Ex : « En tant qu'admin, je veux pouvoir bloquer un utilisateur afin de gérer les abus »</li>
+        </ul>
+        <p>Hiérarchie : <strong>Epic</strong> → <strong>User Stories</strong> → <strong>Tâches</strong></p>
+        <p>Critères d'une bonne User Story (INVEST) : Indépendante, Négociable, Valeur, Estimable, Small, Testable.</p>` },
+
+  { cat:'Agile', diff:'hard', rate:'32%',
+    q: "Quelle est la différence entre Sprint Review et Sprint Rétrospective ?",
+    a: `<ul>
+          <li><strong>Sprint Review</strong> :
+            <ul>
+              <li>À la <em>fin</em> du sprint, avec les <em>stakeholders</em></li>
+              <li>But : démontrer ce qui a été accompli, recueillir des feedbacks</li>
+              <li>Question : « Qu'avons-nous livré ? »</li>
+            </ul>
+          </li>
+          <li><strong>Sprint Rétrospective</strong> :
+            <ul>
+              <li>Après la Review, avec l'<em>équipe uniquement</em></li>
+              <li>But : améliorer les processus et la collaboration</li>
+              <li>Questions : « Qu'est-ce qui a bien marché ? Qu'améliorer ? »</li>
+            </ul>
+          </li>
+        </ul>
+        <p>Moyen mnémotechnique : Review = montrer le <em>produit</em> / Rétro = améliorer l'<em>équipe</em>.</p>` },
+
+  { cat:'Agile', diff:'easy', rate:'80%',
+    q: "Comment utiliser Jira ou Trello pour la gestion de projet Agile ?",
+    a: `<p><strong>Trello</strong> : outil visuel simple avec colonnes Kanban</p>
+        <ul>
+          <li>Colonnes typiques : To Do / In Progress / Review / Done</li>
+          <li>Cartes = tâches ou User Stories</li>
+          <li>Labels pour priorisation, membres pour assignation</li>
+        </ul>
+        <p><strong>Jira</strong> : outil complet pour Scrum/Kanban</p>
+        <ul>
+          <li>Backlog : liste des stories prioritisées</li>
+          <li>Sprint Planning : sélectionner les stories pour le sprint</li>
+          <li>Board : vue Kanban du sprint en cours</li>
+          <li>Velocity, burndown chart pour le suivi</li>
+        </ul>
+        <p>Les deux permettent de visualiser le flux de travail et d'identifier les blocages.</p>` },
+];
+
+// ── RENDER ──────────────────────────────────────────────────────────────────
+const grid = document.getElementById('grid');
+document.getElementById('total-count').textContent = questions.length;
+
+function rateClass(r) {
+  const n = parseInt(r);
+  if (n < 40) return 'low';
+  if (n < 65) return 'mid';
+  return 'high';
+}
+
+questions.forEach((q, idx) => {
+  const color = CATS[q.cat] || 'var(--text)';
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.cat = q.cat;
+  card.dataset.text = (q.q + ' ' + q.a).toLowerCase();
+  card.innerHTML = `
+    <div class="card-accent" style="background:${color}"></div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="cat-badge" style="color:${color}">${q.cat}</span>
+        <span class="diff-badge ${q.diff}">${q.diff === 'easy' ? 'Facile' : q.diff === 'medium' ? 'Moyen' : 'Difficile'}</span>
+        <span class="rate-badge ${rateClass(q.rate)}" title="Taux de réussite">${q.rate}</span>
+      </div>
+      <div class="card-question">${q.q}</div>
+      <button class="reveal-btn" onclick="toggleCard(this)">
+        Voir la réponse
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="answer-block">
+        <div class="answer-inner">${q.a}</div>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+});
+
+function toggleCard(btn) {
+  const card = btn.closest('.card');
+  card.classList.toggle('open');
+  btn.textContent = card.classList.contains('open') ? 'Masquer ' : 'Voir la réponse ';
+  const svg = document.createElement('svg');
+  svg.setAttribute('width','12'); svg.setAttribute('height','12'); svg.setAttribute('viewBox','0 0 12 12'); svg.setAttribute('fill','none');
+  svg.innerHTML = '<path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+  btn.appendChild(svg);
+}
+
+// ── FILTER ──────────────────────────────────────────────────────────────────
+let activeCat = 'all';
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    applyFilters();
+  });
+});
+
+// ── SEARCH ──────────────────────────────────────────────────────────────────
+document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+function applyFilters() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+    const matchSearch = !search || card.dataset.text.includes(search);
+    card.classList.toggle('hidden', !(matchCat && matchSearch));
+  });
+}
+
+function expandAll() {
+  document.querySelectorAll('.card:not(.hidden)').forEach(card => {
+    card.classList.add('open');
+    const btn = card.querySelector('.reveal-btn');
+    btn.textContent = 'Masquer ';
+    const svg = document.createElement('svg');
+    svg.setAttribute('width','12'); svg.setAttribute('height','12'); svg.setAttribute('viewBox','0 0 12 12'); svg.setAttribute('fill','none');
+    svg.innerHTML = '<path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+    btn.appendChild(svg);
+  });
+}
+
+function collapseAll() {
+  document.querySelectorAll('.card').forEach(card => {
+    card.classList.remove('open');
+    const btn = card.querySelector('.reveal-btn');
+    btn.textContent = 'Voir la réponse ';
+    const svg = document.createElement('svg');
+    svg.setAttribute('width','12'); svg.setAttribute('height','12'); svg.setAttribute('viewBox','0 0 12 12'); svg.setAttribute('fill','none');
+    svg.innerHTML = '<path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+    btn.appendChild(svg);
+  });
+}
+</script>
+</body>
+</html>
